@@ -527,7 +527,8 @@ export const projects: Project[] = seeds.map((seed) => {
     ...seed,
     size: pick.size ?? seed.size,
     cover: pick.cover ?? covers[seed.slug] ?? fallback[0] ?? '',
-    gallery: fallback,
+    // A folder that was exported twice lists the same shot twice; one entry is enough.
+    gallery: [...new Set(fallback)],
     fit: pick.fit ?? fits[seed.slug] ?? 'cover',
   }
 })

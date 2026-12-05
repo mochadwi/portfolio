@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 
-import { experience, site } from '../../data/site'
+import { experience, projects, site } from '../../data/site'
 import { Lines, Parallax, Reveal } from '../components/motion'
 
 export function About() {
@@ -54,8 +54,8 @@ export function About() {
           <Reveal delay={0.2} className="mt-16 grid grid-cols-3 gap-6">
             {[
               ['10+', 'years shipping'],
-              ['67', 'public repos on GitHub'],
-              ['29', 'projects in this folder'],
+              ['150+', 'public repos on GitHub'],
+              [`${projects.length}`, 'projects in this folder'],
             ].map(([value, label]) => (
               <div key={label}>
                 <p className="font-display text-[52px] leading-none sm:text-[72px]">{value}</p>

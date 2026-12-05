@@ -375,7 +375,6 @@ export const galleries: Record<string, string[]> = {
     '/images/work/masjid-finder/issue-with-xcode-16--screenshot-2024-09-26-at-6-10-54-am.webp',
     '/images/work/masjid-finder/issue-with-xcode-16--screenshot-2024-09-26-at-6-33-53-am.webp',
     '/images/work/masjid-finder/issue-with-xcode-16--screenshot-2024-09-26-at-6-42-12-am.webp',
-    '/images/work/masjid-finder/masjid-finder--screenshot-2024-09-17-at-1-25-26-pm.webp',
     '/images/work/masjid-finder/masjid-finder--screenshot-2024-09-25-at-12-01-50-pm.webp',
     '/images/work/masjid-finder/masjid-finder-android--screenshot-2024-08-13-at-3-58-08-pm.webp',
     '/images/work/masjid-finder/masjid-finder-android--screenshot-2024-08-13-at-4-55-01-pm.webp',
