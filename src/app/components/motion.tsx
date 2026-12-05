@@ -40,14 +40,41 @@ export function Reveal({ children, delay = 0, className, y = 24 }: { children: R
   )
 }
 
-/** An image that drifts slightly slower than the page while it scrolls past. */
-export function Parallax({ src, alt, className, strength = 8 }: { src: string; alt: string; className?: string; strength?: number }) {
+/** An image that drifts slightly slower than the page while it scrolls past.
+ * `contain` keeps a full phone screenshot whole instead of cropping it into a
+ * sliver, and switches the drift off so the letterboxed image stays put. */
+export function Parallax({
+  src,
+  alt,
+  className,
+  strength = 8,
+  fit = 'cover',
+  blur = false,
+}: {
+  src: string
+  alt: string
+  className?: string
+  strength?: number
+  fit?: 'cover' | 'contain'
+  blur?: boolean
+}) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [`-${strength}%`, `${strength}%`])
   return (
     <div ref={ref} className={cx('image-frame relative', className)}>
-      <motion.img src={src} alt={alt} style={{ y }} className="absolute inset-0 size-full scale-[1.12] object-cover" loading="lazy" />
+      <motion.img
+        src={src}
+        alt={alt}
+        style={fit === 'cover' ? { y } : undefined}
+        className={cx(
+          'absolute inset-0 size-full',
+          fit === 'cover' ? 'scale-[1.12] object-cover object-top' : 'object-contain p-4 sm:p-8',
+          blur && fit === 'cover' && 'scale-[1.15] blur-[12px]',
+          blur && fit === 'contain' && 'blur-[12px]',
+        )}
+        loading="lazy"
+      />
     </div>
   )
 }

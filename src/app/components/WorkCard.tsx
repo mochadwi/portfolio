@@ -6,7 +6,7 @@ import type { Project } from '../../data/site'
 import { cx } from '../lib/cx'
 import { Parallax } from './motion'
 
-export function WorkCard({ project, index = 0 }: { project: Project; index?: number }) {
+export function WorkCard({ project, index = 0, uniform = false }: { project: Project; index?: number; uniform?: boolean }) {
   const ref = useRef<HTMLAnchorElement>(null)
   const [hover, setHover] = useState(false)
   const x = useSpring(useMotionValue(0), { stiffness: 300, damping: 30 })
@@ -33,9 +33,15 @@ export function WorkCard({ project, index = 0 }: { project: Project; index?: num
           y.set(e.clientY - rect.top)
         }}
       >
-        <div className={cx('relative overflow-hidden rounded-image', project.size === 'large' ? 'aspect-[16/10]' : 'aspect-[4/5] md:aspect-[4/4.6]')} style={{ background: project.tint }}>
+        <div
+          className={cx(
+            'relative overflow-hidden rounded-image',
+            uniform ? 'aspect-[4/3]' : project.size === 'large' ? 'aspect-[16/10]' : 'aspect-[4/5] md:aspect-[4/4.6]',
+          )}
+          style={{ background: project.tint }}
+        >
           <div className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
-            <Parallax src={project.cover} alt={project.title} className="size-full" strength={6} />
+            <Parallax src={project.cover} alt={project.title} className="size-full" strength={6} fit={project.fit} blur={project.blur} />
           </div>
           <motion.span
             aria-hidden
@@ -48,11 +54,11 @@ export function WorkCard({ project, index = 0 }: { project: Project; index?: num
             View project
           </motion.span>
         </div>
-        <div className="mt-4 flex items-baseline justify-between gap-4">
-          <h3 className="font-display text-[28px] sm:text-[32px]">{project.title}</h3>
-          <p className="shrink-0 text-[13.5px] text-muted">
+        <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h3 className="font-display text-[26px] leading-tight sm:text-[32px]">{project.title}</h3>
+          <p className="text-[13px] text-muted sm:text-right sm:text-[13.5px]">
             {project.category}
-            <span className="ml-3 tabular-nums text-faint">{project.year}</span>
+            {project.year && <span className="ml-3 tabular-nums text-faint">{project.year}</span>}
           </p>
         </div>
       </Link>

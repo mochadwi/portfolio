@@ -7,7 +7,7 @@ import { useLocalTime } from './Nav'
 
 export function Footer() {
   const time = useLocalTime()
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', message: '', gotcha: '' })
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [error, setError] = useState('')
 
@@ -50,11 +50,26 @@ export function Footer() {
             {state === 'done' ? (
               <div className="flex h-full min-h-[320px] flex-col justify-center rounded-card bg-surface-2/60 p-8">
                 <p className="font-display text-[36px]">Thank you</p>
-                <p className="mt-2 text-[15px] text-muted">Demo complete. Your message was validated, but was not saved or sent.</p>
+                <p className="mt-2 text-[15px] text-muted">Your message is in my inbox. I read everything and reply to the address you left.</p>
               </div>
             ) : (
-              <form onSubmit={submit} className="flex flex-col gap-3">
-                <p className="text-[13px] text-muted">Demo form. Messages are not saved or sent.</p>
+              <form onSubmit={submit} className="relative flex flex-col gap-3">
+                <div aria-hidden="true" className="pointer-events-none absolute left-[-9999px] top-0 h-0 w-0 overflow-hidden">
+                  <label htmlFor="gotcha">Leave this field empty</label>
+                  <input
+                    id="gotcha"
+                    name="_gotcha"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    autoCapitalize="off"
+                    spellCheck={false}
+                    data-lpignore="true"
+                    data-1p-ignore=""
+                    value={form.gotcha}
+                    onChange={(e) => setForm({ ...form, gotcha: e.target.value })}
+                  />
+                </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <input required placeholder="Your name" className={field} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
                   <input required type="email" placeholder="Email" className={field} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
