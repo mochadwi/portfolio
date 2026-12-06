@@ -487,7 +487,7 @@ const curation: Record<string, { cover?: string; fit?: 'cover' | 'contain'; size
   },
   sampingan: { fit: 'cover', size: 'large' },
   'masjid-finder': {
-    cover: '/images/work/masjid-finder/masjid-finder-ios--screenshot-2024-10-03-at-1-13-56-pm.webp',
+    cover: '/images/work/masjid-finder/zmasjid-finder-ios--screenshot-2024-10-03-at-1-13-56-pm.webp',
     fit: 'cover',
     size: 'large',
   },
