@@ -485,7 +485,7 @@ const curation: Record<string, { cover?: string; fit?: 'cover' | 'contain'; size
     fit: 'cover',
     size: 'large',
   },
-  sampingan: { cover: '/images/work/sampingan/web--screenshot-2026-07-15-at-18-53-58.webp', fit: 'cover', size: 'large' },
+  sampingan: { fit: 'cover', size: 'large' },
   'masjid-finder': {
     cover: '/images/work/masjid-finder/masjid-finder-ios--screenshot-2024-10-03-at-1-13-56-pm.webp',
     fit: 'cover',
